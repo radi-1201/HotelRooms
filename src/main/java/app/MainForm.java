@@ -138,6 +138,11 @@ public class MainForm extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblItems.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblItemsMouseClicked(evt);
+            }
+        });
         scrTable.setViewportView(tblItems);
 
         lblRoom.setText("Няма избрана стая.");
@@ -236,6 +241,26 @@ public class MainForm extends javax.swing.JFrame {
     private void cmbFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFilterActionPerformed
         updateTable();
     }//GEN-LAST:event_cmbFilterActionPerformed
+
+    private void tblItemsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblItemsMouseClicked
+        int selectedRow = tblItems.getSelectedRow();
+        if (selectedRow == -1) {
+            lblRoom.setText("Няма избрана стая.");
+        } else {
+            int modelRow = tblItems.convertRowIndexToModel(selectedRow);
+            String typeName = (String) tableModel.getValueAt(modelRow, 1);
+            int beds = (int) tableModel.getValueAt(modelRow, 2);
+            double cost = (double) tableModel.getValueAt(modelRow, 3);
+            String availability = (String) tableModel.getValueAt(modelRow, 4);
+            lblRoom.setText(
+                "Тип: " + typeName
+                + " | Легла: " + beds
+                + " | Цена на човек: " + cost
+                + " евро | Предлага се: " + availability
+            );
+        }
+        
+    }//GEN-LAST:event_tblItemsMouseClicked
 
     /**
      * @param args the command line arguments
