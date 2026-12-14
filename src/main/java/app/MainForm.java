@@ -7,7 +7,10 @@ package app;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.DefaultListModel;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
+import java.sql.SQLException;
 
 public class MainForm extends javax.swing.JFrame {
     
@@ -148,6 +151,7 @@ public class MainForm extends javax.swing.JFrame {
         lblRoom.setText("Няма избрана стая.");
 
         btnDelete.setText("Изтрий");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         btnAdd.setText("Добави");
 
@@ -261,6 +265,38 @@ public class MainForm extends javax.swing.JFrame {
         }
         
     }//GEN-LAST:event_tblItemsMouseClicked
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        int selectedRow = tblItems.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, 
+                    "Моля, изберете тип стая от таблицата!", 
+                    "Предупреждение", 
+                    JOptionPane.WARNING_MESSAGE);
+        } else {
+            int modelRow = tblItems.convertRowIndexToModel(selectedRow);
+            int typeID = (int) tableModel.getValueAt(modelRow, 0);
+            String typeName = (String) tableModel.getValueAt(modelRow, 1);
+            int answer = JOptionPane.showConfirmDialog(this,
+                    "Сигурни ли сте, че искате да изтриете тип стая " + typeName + "?",
+                    "Потвърждение",
+                    JOptionPane.YES_NO_OPTION);
+            if (answer == JOptionPane.YES_OPTION) {
+                try {
+                    roomRepository.delete(typeID);
+                    lstItems.clearSelection();
+                    lblRoom.setText("Няма избрана стая.");
+                    loadRooms();
+                    lblStatus.setText("Записът е изтрит успешно.");
+                } catch (SQLException e) {
+                    JOptionPane.showMessageDialog(this,
+                            "Грешка при изтриване: " + e.getMessage(),
+                            "Грешка",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
     /**
      * @param args the command line arguments
