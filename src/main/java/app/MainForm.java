@@ -42,7 +42,37 @@ public class MainForm extends javax.swing.JFrame {
         // ...
     }
     private void updateTable() {
-        // ...
+        tableModel.setRowCount(0);
+        String selectedType = lstItems.getSelectedValue();
+        String selectedAvailability = (String) cmbFilter.getSelectedItem();
+        for (Rooms room : allRooms) {
+            boolean matchesType = false;
+            boolean matchesAvailability = false;
+            if (selectedType == null) {
+                matchesType = true;
+            } else {
+                if (room.getTypeName().equals(selectedType)) {
+                    matchesType = true;
+                }
+            }
+            if (selectedAvailability == null || selectedAvailability.equals("Всички")) {
+                matchesAvailability = true;
+            } else {
+                if (room.getAvailability().equals(selectedAvailability)) {
+                    matchesAvailability = true;
+                }
+            }
+            if (matchesType && matchesAvailability) {
+                tableModel.addRow(new Object[]{
+                    room.getTypeID(),
+                    room.getTypeName(),
+                    room.getBeds(),
+                    room.getCostPerPerson(),
+                    room.getAvailability()
+                });
+            }
+            
+        }
     }
     
     @SuppressWarnings("unchecked")
@@ -71,6 +101,7 @@ public class MainForm extends javax.swing.JFrame {
         lblFilter.setText("Филтър:");
 
         cmbFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Всички; Да; Не" }));
+        cmbFilter.addActionListener(this::cmbFilterActionPerformed);
 
         javax.swing.GroupLayout pnlFilterLayout = new javax.swing.GroupLayout(pnlFilter);
         pnlFilter.setLayout(pnlFilterLayout);
@@ -93,6 +124,7 @@ public class MainForm extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        lstItems.addListSelectionListener(this::lstItemsValueChanged);
         scrItems.setViewportView(lstItems);
 
         tblItems.setModel(new javax.swing.table.DefaultTableModel(
@@ -194,6 +226,16 @@ public class MainForm extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void lstItemsValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_lstItemsValueChanged
+        if (!evt.getValueIsAdjusting()) {
+            updateTable();
+        }
+    }//GEN-LAST:event_lstItemsValueChanged
+
+    private void cmbFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFilterActionPerformed
+        updateTable();
+    }//GEN-LAST:event_cmbFilterActionPerformed
 
     /**
      * @param args the command line arguments
