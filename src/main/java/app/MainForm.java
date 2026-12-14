@@ -29,7 +29,11 @@ public class MainForm extends javax.swing.JFrame {
     }
 
     private void initializeList() {
-        // ...
+        cmbFilter.removeAllItems();
+        cmbFilter.addItem("Всички");
+        cmbFilter.addItem("Да");
+        cmbFilter.addItem("Не");
+        cmbFilter.setSelectedIndex(0);
     }
     private void initializeTable() {
         // ...
