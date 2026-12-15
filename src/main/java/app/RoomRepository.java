@@ -67,4 +67,13 @@ public class RoomRepository {
             ps.executeUpdate();
         }
     }
+    public void updatePrice(int typeID, double newPrice) throws SQLException {
+        String sql = "UPDATE [Hotel Rooms] SET CostPerPerson = ? "
+                + "WHERE TypeID = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setDouble(1, newPrice);
+            ps.setInt(2, typeID);
+            ps.executeUpdate();
+        }
+    }
 }

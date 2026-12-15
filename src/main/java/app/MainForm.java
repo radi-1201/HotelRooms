@@ -159,6 +159,7 @@ public class MainForm extends javax.swing.JFrame {
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnChangePrice.setText("Промени цената");
+        btnChangePrice.addActionListener(this::btnChangePriceActionPerformed);
 
         javax.swing.GroupLayout pnlItemsLayout = new javax.swing.GroupLayout(pnlItems);
         pnlItems.setLayout(pnlItemsLayout);
@@ -305,6 +306,51 @@ public class MainForm extends javax.swing.JFrame {
         AddRoomForm form  = new AddRoomForm(db);
         form.setVisible(true);
     }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnChangePriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChangePriceActionPerformed
+        int selectedRow = tblItems.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Моля, изберете тип стая!",
+                    "Предупреждение",
+                    JOptionPane.WARNING_MESSAGE);
+        } else {
+            int modelRow = tblItems.convertRowIndexToModel(selectedRow);
+            int typeID = (int) tableModel.getValueAt(modelRow, 0);
+            String priceText = JOptionPane.showInputDialog(this,
+                    "Въведете нова цена на човек.");
+            if (priceText != null && !priceText.trim().isEmpty()) {
+                try {
+                    double newPrice = Double.parseDouble(priceText);
+                    if (newPrice <= 0) {
+                        JOptionPane.showMessageDialog(this, 
+                                "Цената трябва да бъде положително число!",
+                                "Грешка",
+                                JOptionPane.ERROR_MESSAGE);
+                    } else {
+                        roomRepository.updatePrice(typeID, newPrice);
+                        JOptionPane.showMessageDialog(this,
+                                "Цената е проверена успешно!",
+                                " Успех",
+                                JOptionPane.INFORMATION_MESSAGE);
+                        loadRooms();
+                        lblRoom.setText("Няма избрана стая.");
+                        lblStatus.setText("Цената е променена успешно.");
+                    }
+                } catch (NumberFormatException e) {
+                    JOptionPane.showMessageDialog(this,
+                            "Моля въведете валидна цена!",
+                            "Грешка",
+                            JOptionPane.ERROR_MESSAGE);
+                } catch (SQLException e) {
+                    JOptionPane.showMessageDialog(this,
+                            "Грешка при промяна на цената: " + e.getMessage(),
+                            "Грешка",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }
+    }//GEN-LAST:event_btnChangePriceActionPerformed
 
     /**
      * @param args the command line arguments
