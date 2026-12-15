@@ -4,10 +4,9 @@
  */
 package app;
 
-/**
- *
- * @author kompu
- */
+import javax.swing.JOptionPane;
+import java.sql.SQLException;
+
 public class AddRoomForm extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddRoomForm.class.getName());
@@ -32,7 +31,7 @@ public class AddRoomForm extends javax.swing.JFrame {
 
         pnlAddRoom = new javax.swing.JPanel();
         lblType = new javax.swing.JLabel();
-        lblNewType = new javax.swing.JTextField();
+        txtTypeName = new javax.swing.JTextField();
         lblBeds = new javax.swing.JLabel();
         txtBeds = new javax.swing.JTextField();
         lblCost = new javax.swing.JLabel();
@@ -55,8 +54,10 @@ public class AddRoomForm extends javax.swing.JFrame {
         cmbAvailability.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Да", "Не" }));
 
         btnAdd.setText("Добави");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnCancel.setText("Отказ");
+        btnCancel.addActionListener(this::btnCancelActionPerformed);
 
         javax.swing.GroupLayout pnlAddRoomLayout = new javax.swing.GroupLayout(pnlAddRoom);
         pnlAddRoom.setLayout(pnlAddRoomLayout);
@@ -68,7 +69,7 @@ public class AddRoomForm extends javax.swing.JFrame {
                     .addComponent(cmbAvailability, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlAddRoomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(lblType, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblNewType, javax.swing.GroupLayout.DEFAULT_SIZE, 239, Short.MAX_VALUE)
+                        .addComponent(txtTypeName, javax.swing.GroupLayout.DEFAULT_SIZE, 239, Short.MAX_VALUE)
                         .addComponent(lblBeds, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lblCost, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(txtCost)
@@ -88,7 +89,7 @@ public class AddRoomForm extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(lblType)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblNewType, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtTypeName, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblBeds)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -128,6 +129,52 @@ public class AddRoomForm extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        String typeName = txtTypeName.getText().trim();
+        String bedsText = txtBeds.getText().trim();
+        String costText = txtCost.getText().trim();
+        String availability = (String) cmbAvailability.getSelectedItem();
+        if (typeName.isEmpty() || bedsText.isEmpty() || costText.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Моля, попълнете всички полета!", 
+                    "Предупреждение",
+                    JOptionPane.WARNING_MESSAGE);
+        } else {
+            try {
+                int beds = Integer.parseInt(bedsText);
+                double cost = Double.parseDouble(costText);
+                if (beds <= 0 || cost <= 0) {
+                    JOptionPane.showMessageDialog(this,
+                            "Броят легла и цената трябва да будат положителни!",
+                            "Грешка",
+                            JOptionPane.ERROR_MESSAGE);
+                } else {
+                    Rooms room = new Rooms(0, typeName, beds, cost, availability);
+                    roomRepository.add(room);
+                    JOptionPane.showMessageDialog(this,
+                            "Типът стая е добавен успешно!",
+                            "Успех",
+                            JOptionPane.INFORMATION_MESSAGE);
+                    dispose();
+                }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Броят легла тръбва да е цяло число, а цената - дробно число!",
+                        "Грешка",
+                        JOptionPane.ERROR_MESSAGE);
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Грешка при добавяне: " + e.getMessage(),
+                        "Грешка",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnCancelActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -160,10 +207,10 @@ public class AddRoomForm extends javax.swing.JFrame {
     private javax.swing.JLabel lblAvailability;
     private javax.swing.JLabel lblBeds;
     private javax.swing.JLabel lblCost;
-    private javax.swing.JTextField lblNewType;
     private javax.swing.JLabel lblType;
     private javax.swing.JPanel pnlAddRoom;
     private javax.swing.JTextField txtBeds;
     private javax.swing.JTextField txtCost;
+    private javax.swing.JTextField txtTypeName;
     // End of variables declaration//GEN-END:variables
 }
