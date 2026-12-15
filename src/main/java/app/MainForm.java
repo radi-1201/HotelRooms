@@ -374,7 +374,16 @@ public class MainForm extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainForm().setVisible(true));
+        try {
+            Connect db = new Connect();
+            MainForm form = new MainForm(db);
+            form.setVisible(true);
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Грешка при свързване с базата данни: " + e.getMessage(),
+                    "Грешка",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
