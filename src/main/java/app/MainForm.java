@@ -20,10 +20,12 @@ public class MainForm extends javax.swing.JFrame {
     private List<Rooms> allRooms = new ArrayList<>();
     private DefaultListModel<String> listModel = new DefaultListModel<>();
     private DefaultTableModel tableModel;
+    private Connect db;
     
     public MainForm(Connect db) {
         initComponents();
         
+        this.db = db;
         roomRepository = new RoomRepository(db);
         
         initializeList();
@@ -154,6 +156,7 @@ public class MainForm extends javax.swing.JFrame {
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         btnAdd.setText("Добави");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnChangePrice.setText("Промени цената");
 
@@ -297,6 +300,11 @@ public class MainForm extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        AddRoomForm form  = new AddRoomForm(db);
+        form.setVisible(true);
+    }//GEN-LAST:event_btnAddActionPerformed
 
     /**
      * @param args the command line arguments
